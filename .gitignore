@@ -1,0 +1,3 @@
+# Exportações de base/CRM ficam só localmente (dados pessoais)
+dados/*
+!dados/.gitkeep
