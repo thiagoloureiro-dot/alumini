@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informativo de novembro — pré-visualização</title>
+<style>
+  :root{
+    --maroon:#5A1A1E;
+    --maroon-dark:#3D1013;
+    --gold:#C9A45C;
+    --gold-dark:#8A6A35;
+    --cream:#F4F0E9;
+    --ink:#2A2320;
+    --muted:#6B5F57;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:0; background:#EDEAE3;
+    font-family:'Georgia','Times New Roman',serif;
+    color:var(--ink);
+  }
+  .note-banner{
+    max-width:640px; margin:0 auto; background:#FFF6D9; border:1px solid #E3CF8A;
+    color:#6B5100; font-family:Arial,Helvetica,sans-serif; font-size:13px;
+    padding:10px 16px; text-align:center;
+  }
+  .wrap{max-width:640px; margin:16px auto 100px; background:var(--cream); box-shadow:0 2px 18px rgba(0,0,0,.08); overflow:hidden;}
+  .header{
+    position:relative; background:var(--maroon); color:#F4E9D8; padding:40px 32px 56px;
+    overflow:hidden;
+  }
+  .header h1{margin:0; font-size:30px; letter-spacing:.3px;}
+  .zigzag{position:absolute; right:-10px; bottom:-18px; opacity:.5;}
+  .section{padding:20px 32px 4px;}
+  .section p{font-family:Arial,Helvetica,sans-serif; font-size:15px; line-height:1.6; color:var(--ink);}
+  .section h2.block-title{
+    font-family:Arial,Helvetica,sans-serif; text-transform:uppercase; letter-spacing:1.2px;
+    font-size:13px; color:var(--gold-dark); border-top:1px solid #DCD2BE; padding-top:10px; margin:4px 0 6px;
+  }
+  .card{margin:8px 32px 20px; border-radius:4px; overflow:hidden; box-shadow:0 1px 6px rgba(0,0,0,.08);}
+  .card-photo{
+    height:300px; display:flex; align-items:flex-end; position:relative;
+    background:linear-gradient(160deg,#7A2C2C,#3D1013); color:#F4E9D8;
+    font-family:Arial,Helvetica,sans-serif;
+  }
+  .card-photo .card-img.obj-top{object-position:center 15%;}
+  .card-photo .card-img.obj-karen{object-position:center 30%;}
+  .card-photo-full{line-height:0;}
+  .card-photo-full img{display:block; width:100%; height:auto;}
+  .card-photo .placeholder-tag{
+    position:absolute; top:10px; left:10px; background:rgba(0,0,0,.35); color:#fff;
+    font-size:11px; padding:3px 8px; border-radius:3px; letter-spacing:.3px;
+  }
+  .card-photo.has-img{background:#2A2320;}
+  .card-photo .card-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;}
+  .card-photo.has-img::after{content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.50), rgba(0,0,0,0) 65%); z-index:1;}
+  .card-photo.has-img .cap{position:relative; z-index:2;}
+  .cap{width:100%; padding:14px 20px 12px; display:flex; align-items:baseline; justify-content:space-between; gap:10px;}
+  .cap .t{font-weight:bold; font-size:17px;}
+  .cap .s{font-size:12px; opacity:.85; display:block;}
+  .cap .credit{font-size:11px; color:#C9BEB0; font-weight:normal; white-space:nowrap;}
+  .card-photo-natural{position:relative; line-height:0; font-family:Arial,Helvetica,sans-serif;}
+  .card-photo-natural img{display:block; width:100%; height:auto;}
+  .card-photo-natural::after{content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.50), rgba(0,0,0,0) 45%);}
+  .card-photo-natural .cap{position:absolute; left:0; right:0; bottom:0; color:#F4E9D8; z-index:2; padding-bottom:22px;}
+  .card-body{background:#fff; padding:16px 20px 20px; font-family:Arial,Helvetica,sans-serif;}
+  .card-body h3{font-size:17px; margin:0 0 8px; color:var(--maroon);}
+  .card-body p{font-size:14.5px; line-height:1.55; margin:0 0 14px; color:var(--ink);}
+  .btn{
+    display:inline-block; background:var(--maroon); color:#fff !important; text-decoration:none;
+    font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; letter-spacing:.2px;
+    padding:10px 18px; border-radius:3px;
+  }
+  .btn.pending{background:#B9AE9B; color:#4A4035 !important;}
+  .media-card{
+    margin:14px 32px 26px; background:var(--maroon-dark); color:#F4E9D8; padding:26px 20px;
+    font-family:Arial,Helvetica,sans-serif; border-radius:4px;
+  }
+  .media-card .kicker{font-size:11px; letter-spacing:1.4px; text-transform:uppercase; color:var(--gold);}
+  .media-card h3{margin:8px 0 4px; font-size:20px;}
+  .media-card .src{font-size:12px; opacity:.75; margin-bottom:14px;}
+  .divider{height:1px; background:#DCD2BE; margin:8px 32px;}
+  .footer{padding:22px 32px 8px; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--ink);}
+  .footer .sig{font-weight:bold; margin-top:4px;}
+  .join-box{margin:18px 32px 44px; background:#EFE6D4; border-radius:4px; padding:22px 22px 26px; font-family:Arial,Helvetica,sans-serif;}
+  .join-box .kicker{font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--gold-dark); font-weight:bold;}
+  .join-box h3{margin:6px 0 6px; color:var(--maroon);}
+  .join-box p{font-size:13.5px; color:var(--muted); margin:0 0 14px;}
+  .meta-bar{
+    max-width:640px; margin:0 auto; font-family:Arial,Helvetica,sans-serif; font-size:12.5px;
+    color:#6B5F57; text-align:center; padding:4px 16px 0;
+  }
+  .removed-note{
+    max-width:640px; margin:14px auto 0; background:#FDEDEC; border:1px dashed #C97C73; color:#8A2E22;
+    font-family:Arial,Helvetica,sans-serif; font-size:13px; padding:12px 16px; border-radius:4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="meta-bar">
+  Assunto: Radar Alumni | Portas que a PUC-Rio ajuda a abrir &nbsp;·&nbsp; Pré-header: Quem passa pela PUC-Rio chega longe. E leva a Universidade junto.
+</div>
+
+<div class="wrap">
+
+  <!-- HEADER (imagem real, idêntica às edições anteriores) -->
+  <div class="header" style="padding:0;">
+    <img src="COLE_URL_imagem_1.jpg" alt="Radar Alumni" style="display:block; width:100%; height:auto;">
+  </div>
+
+  <!-- ABERTURA -->
+  <div class="section">
+    <p>Olá,</p>
+    <p>Novembro é o mês de celebrar e fortalecer a cultura de doação. Inspirado no movimento global do Giving Tuesday, criado em 2012 como um contraponto solidário ao consumo, o Dia de Doar chegou ao Brasil em 2013 e se expandiu naturalmente para todo o mês. Este ano, ele acontece em 1 de dezembro.</p>
+    <p>Na PUC-Rio, essa vocação comunitária e filantrópica ganha sentido concreto nas trajetórias que a Universidade ajuda a construir todos os dias: cada doação ao Fundo Patrimonial apoia a permanência de estudantes e fortalece a PUC-Rio para as próximas gerações.</p>
+    <p>Conheça as campanhas do Alumni PUC-Rio e faça sua contribuição:</p>
+    <p style="margin:26px 0 0 0; text-align:center;"><a class="btn" href="https://alumni.puc-rio.br/doar">Quero doar</a></p>
+  </div>
+
+  <!-- EM FOCO -->
+  <div class="section">
+    <h2 class="block-title">Em foco</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-photo has-img">
+      <img class="card-img" src="COLE_URL_imagem_2.jpg" alt="Medicina PUC-Rio">
+      <div class="cap">
+        <span class="t">Nova graduação</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A Medicina chega à PUC-Rio</h3>
+      <p>A partir de 2027, a PUC-Rio oferece a graduação em Medicina, com nota máxima na avaliação do MEC. Com início marcado para o próximo semestre com 100 vagas por ano, seis anos de formação e prática em hospitais e unidades da rede municipal de saúde do Rio.</p>
+      <p>Entre os pilares do novo curso: campus interdisciplinar e conectado à tecnologia, compromisso de formar médicos preparados para os desafios reais da sociedade e formação contínua, pronta para acompanhar as transformações da saúde.</p>
+      <a class="btn" href="https://www.linkedin.com/feed/update/urn:li:activity:7528927082559660032">Saiba mais</a>
+    </div>
+  </div>
+
+  <!-- HISTÓRIAS -->
+  <div class="section">
+    <h2 class="block-title">Histórias</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-photo has-img">
+      <img class="card-img obj-top" src="COLE_URL_imagem_3.jpg" alt="Idjahure Kadiwel">
+      <div class="cap">
+        <span class="t">Idjahure Kadiwel</span>
+        <span class="credit">Estadão</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>O primeiro diplomata indígena formado pela PUC-Rio</h3>
+      <p>Idjahure Kadiwel, antigo aluno de Ciências Sociais da PUC-Rio, tomou posse como diplomata em cerimônia no Palácio do Itamaraty, em Brasília, em 4 de novembro, tornando-se um dos primeiros indígenas a ingressar na carreira diplomática brasileira. Parabenizamos Idjahure e celebramos essa trajetória que passou pelos corredores da Universidade e hoje chega a um dos lugares mais representativos do país.</p>
+      <a class="btn" href="https://www.instagram.com/p/DfcPnJqzD7Z/">Leia a publicação</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-photo-natural">
+      <img src="COLE_URL_imagem_4.jpg" alt="Karen Franquini">
+      <div class="cap">
+        <span class="t">Karen Franquini</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Alumni de Perto</h3>
+      <p>Engenheira de Produção formada pela PUC-Rio, Karen Franquini é diretora executiva da Ganbatte, projeto criado durante o Domínio Adicional em Empreendedorismo. Este ano, Karen conquistou o 1º lugar no Prêmio Sebrae Mulher de Negócios, na categoria Ciência e Tecnologia (RJ/Sudeste).</p>
+      <a class="btn" href="https://www.instagram.com/p/DgGVe8iHbIO/?img_index=1">Conheça a trajetória</a>
+    </div>
+  </div>
+
+  <!-- IMPACTO -->
+  <div class="section">
+    <h2 class="block-title">Impacto</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-photo has-img">
+      <img class="card-img" src="COLE_URL_imagem_5.jpg" alt="Mentoria Bolsa Chico Müssnich">
+      <div class="cap">
+        <span class="t">Bolsa Chico Müssnich</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>Encontros da mentoria</h3>
+      <p>Na quinta-feira, 19 de novembro, Chico Müssnich recebeu os três estudantes contemplados pela Bolsa Permanência para o segundo encontro da mentoria de acompanhamento, onde contam com sua escuta e experiência para pensar carreira, escolhas e próximos passos.</p>
+      <a class="btn" href="https://aaapucrio.colabore.org/auxilio-permanencia/single_step?utm_source=newsletter&utm_medium=email&utm_campaign=informativo-novembro-2026">Conheça a Bolsa Permanência</a>
+    </div>
+  </div>
+
+  <!-- REDE EM MOVIMENTO -->
+  <div class="section">
+    <h2 class="block-title">Rede em Movimento</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-photo-full">
+      <img src="COLE_URL_imagem_6.jpg" alt="II Encontro Nacional da Rede Brasileira de Alumni">
+    </div>
+    <div class="card-body">
+      <h3>Rede Brasileira de Alumni</h3>
+      <p>Em 5 de novembro, Barbara Cristhian, Presidente Executiva do Alumni PUC-Rio, esteve em São Paulo para o II Encontro Nacional da Rede Brasileira de Alumni.</p>
+      <a class="btn" href="https://www.linkedin.com/feed/update/urn:li:activity:7526382719493345280">Confira o encontro</a>
+    </div>
+  </div>
+
+  <!-- AGENDA -->
+  <div class="section">
+    <h2 class="block-title">Agenda</h2>
+  </div>
+
+  <div class="card">
+    <div class="card-photo-full">
+      <img src="COLE_URL_imagem_7.jpg" alt="Grupo temático Inovação e Empreendedorismo">
+    </div>
+    <div class="card-body">
+      <h3>Participe do primeiro grupo temático do Alumni PUC-Rio</h3>
+      <p>Última chamada para fazer parte do primeiro grupo temático do Alumni PUC-Rio, criado em parceria com a Coordenação de Empreendedorismo e o Gênesis PUC-Rio: o primeiro encontro acontece em 10 de dezembro e o lançamento em março de 2027.</p>
+      <a class="btn" href="https://alumni.puc-rio.br/inovacao-empreendedorismo">Inscreva-se</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="divider"></div>
+  <div class="footer">
+    <p>Agradecemos a todos que fortalecem o movimento da Rede Alumni.</p>
+    <p class="sig">Alumni PUC-Rio</p>
+    <p>Dúvidas? Escreva para aaa@aaa.puc-rio.br</p>
+  </div>
+
+  <div class="join-box">
+    <div class="kicker">Faça parte</div>
+    <h3>Torne-se um membro</h3>
+    <p>Se você já acompanha as novidades, que tal fazer parte da Rede Alumni?</p>
+    <a class="btn" href="#">Fazer meu cadastro</a>
+  </div>
+
+</div>
+
+</body>
+</html>
