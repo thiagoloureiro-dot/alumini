@@ -1,9 +1,14 @@
 # Status — AAA PUC-Rio (Alumni)
 
 ## Estado atual
-Repositório criado para centralizar o trabalho da conta. Projeto ativo: "Jornada de Empreendedorismo e Inovação". Newsletter Radar Alumni de novembro/2026 ("Toda doação importa") com HTML corrigido em `emails/2026-11-radar-alumni/newsletter.html`, aguardando novo teste no Zoho Marketing Automation.
+Repositório criado para centralizar o trabalho da conta. Projeto ativo: "Jornada de Empreendedorismo e Inovação". Newsletter Radar Alumni de novembro/2026 ("Toda doação importa") com HTML final em `emails/2026-11-radar-alumni/newsletter.html` (visual do v1, textos revisados, todos os links definidos), aguardando teste no Zoho Marketing Automation.
 
 ## Histórico de sessões
+
+### 2026-11-27 — Radar Alumni nov/2026: visual do v1 e textos finais
+- Feito: a versão em tabelas tinha trocado o nome sobre a foto do v1 por uma tarja preta. As quatro fotos com legenda foram renderizadas com o CSS do v1 (recorte, degradê e nome) e salvas como `*-card.jpg`, servidas via jsDelivr @48944a2. Aplicados os textos revisados enviados pelo Thiago (abertura, Medicina, Idjahure, Karen, Rede Brasileira, botão "Apoie os projetos") e o link do botão "Fazer meu cadastro".
+- Arquivos alterados: emails/2026-11-radar-alumni/ (newsletter.html + 4 *-card.jpg), notas/
+- Próximo passo: colar o HTML no Zoho e disparar teste (Gmail e Outlook).
 <!-- Entrada mais recente no topo. Formato:
 
 ### AAAA-MM-DD — [tema da sessão]
