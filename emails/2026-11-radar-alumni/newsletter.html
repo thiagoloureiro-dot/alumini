@@ -1,245 +1,166 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Informativo de novembro — pré-visualização</title>
-<style>
-  :root{
-    --maroon:#5A1A1E;
-    --maroon-dark:#3D1013;
-    --gold:#C9A45C;
-    --gold-dark:#8A6A35;
-    --cream:#F4F0E9;
-    --ink:#2A2320;
-    --muted:#6B5F57;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0; padding:0; background:#EDEAE3;
-    font-family:'Georgia','Times New Roman',serif;
-    color:var(--ink);
-  }
-  .note-banner{
-    max-width:640px; margin:0 auto; background:#FFF6D9; border:1px solid #E3CF8A;
-    color:#6B5100; font-family:Arial,Helvetica,sans-serif; font-size:13px;
-    padding:10px 16px; text-align:center;
-  }
-  .wrap{max-width:640px; margin:16px auto 100px; background:var(--cream); box-shadow:0 2px 18px rgba(0,0,0,.08); overflow:hidden;}
-  .header{
-    position:relative; background:var(--maroon); color:#F4E9D8; padding:40px 32px 56px;
-    overflow:hidden;
-  }
-  .header h1{margin:0; font-size:30px; letter-spacing:.3px;}
-  .zigzag{position:absolute; right:-10px; bottom:-18px; opacity:.5;}
-  .section{padding:20px 32px 4px;}
-  .section p{font-family:Arial,Helvetica,sans-serif; font-size:15px; line-height:1.6; color:var(--ink);}
-  .section h2.block-title{
-    font-family:Arial,Helvetica,sans-serif; text-transform:uppercase; letter-spacing:1.2px;
-    font-size:13px; color:var(--gold-dark); border-top:1px solid #DCD2BE; padding-top:10px; margin:4px 0 6px;
-  }
-  .card{margin:8px 32px 20px; border-radius:4px; overflow:hidden; box-shadow:0 1px 6px rgba(0,0,0,.08);}
-  .card-photo{
-    height:300px; display:flex; align-items:flex-end; position:relative;
-    background:linear-gradient(160deg,#7A2C2C,#3D1013); color:#F4E9D8;
-    font-family:Arial,Helvetica,sans-serif;
-  }
-  .card-photo .card-img.obj-top{object-position:center 15%;}
-  .card-photo .card-img.obj-karen{object-position:center 30%;}
-  .card-photo-full{line-height:0;}
-  .card-photo-full img{display:block; width:100%; height:auto;}
-  .card-photo .placeholder-tag{
-    position:absolute; top:10px; left:10px; background:rgba(0,0,0,.35); color:#fff;
-    font-size:11px; padding:3px 8px; border-radius:3px; letter-spacing:.3px;
-  }
-  .card-photo.has-img{background:#2A2320;}
-  .card-photo .card-img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;}
-  .card-photo.has-img::after{content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.50), rgba(0,0,0,0) 65%); z-index:1;}
-  .card-photo.has-img .cap{position:relative; z-index:2;}
-  .cap{width:100%; padding:14px 20px 12px; display:flex; align-items:baseline; justify-content:space-between; gap:10px;}
-  .cap .t{font-weight:bold; font-size:17px;}
-  .cap .s{font-size:12px; opacity:.85; display:block;}
-  .cap .credit{font-size:11px; color:#C9BEB0; font-weight:normal; white-space:nowrap;}
-  .card-photo-natural{position:relative; line-height:0; font-family:Arial,Helvetica,sans-serif;}
-  .card-photo-natural img{display:block; width:100%; height:auto;}
-  .card-photo-natural::after{content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(0,0,0,.50), rgba(0,0,0,0) 45%);}
-  .card-photo-natural .cap{position:absolute; left:0; right:0; bottom:0; color:#F4E9D8; z-index:2; padding-bottom:22px;}
-  .card-body{background:#fff; padding:16px 20px 20px; font-family:Arial,Helvetica,sans-serif;}
-  .card-body h3{font-size:17px; margin:0 0 8px; color:var(--maroon);}
-  .card-body p{font-size:14.5px; line-height:1.55; margin:0 0 14px; color:var(--ink);}
-  .btn{
-    display:inline-block; background:var(--maroon); color:#fff !important; text-decoration:none;
-    font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; letter-spacing:.2px;
-    padding:10px 18px; border-radius:3px;
-  }
-  .btn.pending{background:#B9AE9B; color:#4A4035 !important;}
-  .media-card{
-    margin:14px 32px 26px; background:var(--maroon-dark); color:#F4E9D8; padding:26px 20px;
-    font-family:Arial,Helvetica,sans-serif; border-radius:4px;
-  }
-  .media-card .kicker{font-size:11px; letter-spacing:1.4px; text-transform:uppercase; color:var(--gold);}
-  .media-card h3{margin:8px 0 4px; font-size:20px;}
-  .media-card .src{font-size:12px; opacity:.75; margin-bottom:14px;}
-  .divider{height:1px; background:#DCD2BE; margin:8px 32px;}
-  .footer{padding:22px 32px 8px; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:var(--ink);}
-  .footer .sig{font-weight:bold; margin-top:4px;}
-  .join-box{margin:18px 32px 44px; background:#EFE6D4; border-radius:4px; padding:22px 22px 26px; font-family:Arial,Helvetica,sans-serif;}
-  .join-box .kicker{font-size:11px; letter-spacing:1.2px; text-transform:uppercase; color:var(--gold-dark); font-weight:bold;}
-  .join-box h3{margin:6px 0 6px; color:var(--maroon);}
-  .join-box p{font-size:13.5px; color:var(--muted); margin:0 0 14px;}
-  .meta-bar{
-    max-width:640px; margin:0 auto; font-family:Arial,Helvetica,sans-serif; font-size:12.5px;
-    color:#6B5F57; text-align:center; padding:4px 16px 0;
-  }
-  .removed-note{
-    max-width:640px; margin:14px auto 0; background:#FDEDEC; border:1px dashed #C97C73; color:#8A2E22;
-    font-family:Arial,Helvetica,sans-serif; font-size:13px; padding:12px 16px; border-radius:4px;
-  }
-</style>
+<title>Radar Alumni</title>
 </head>
-<body>
+<body style="margin:0; padding:0; background-color:#EDEAE3;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#EDEAE3" style="background-color:#EDEAE3;">
+<tr><td align="center" style="padding:16px 0 40px 0;">
 
-<div class="meta-bar">
-  Assunto: Radar Alumni | Portas que a PUC-Rio ajuda a abrir &nbsp;·&nbsp; Pré-header: Quem passa pela PUC-Rio chega longe. E leva a Universidade junto.
-</div>
+<table role="presentation" width="640" cellpadding="0" cellspacing="0" border="0" bgcolor="#F4F0E9" style="width:100%; max-width:640px; background-color:#F4F0E9;">
 
-<div class="wrap">
+<!-- HEADER -->
+<tr><td style="padding:0; line-height:0;">
+  <img src="https://cdn.jsdelivr.net/gh/thiagoloureiro-dot/alumini@9cf90f1/emails/2026-11-radar-alumni/topo-radar-alumni.jpg" alt="Radar Alumni" width="640" style="display:block; width:100%; max-width:640px; height:auto; border:0;">
+</td></tr>
 
-  <!-- HEADER (imagem real, idêntica às edições anteriores) -->
-  <div class="header" style="padding:0;">
-    <img src="https://cdn.jsdelivr.net/gh/thiagoloureiro-dot/alumini@9cf90f1/emails/2026-11-radar-alumni/topo-radar-alumni.jpg" alt="Radar Alumni" style="display:block; width:100%; height:auto;">
-  </div>
+<!-- ABERTURA -->
+<tr><td style="padding:20px 32px 4px 32px; font-family:Arial,Helvetica,sans-serif; font-size:15px; line-height:24px; color:#2A2320;">
+  <p style="margin:0 0 15px 0;">Olá,</p>
+  <p style="margin:0 0 15px 0;">Novembro é o mês de celebrar e fortalecer a cultura de doação. Inspirado no movimento global do Giving Tuesday, criado em 2012 como um contraponto solidário ao consumo, o Dia de Doar chegou ao Brasil em 2013 e se expandiu naturalmente para todo o mês. Este ano, ele acontece em 1 de dezembro.</p>
+  <p style="margin:0 0 15px 0;">Na PUC-Rio, essa vocação comunitária e filantrópica ganha sentido concreto nas trajetórias que a Universidade ajuda a construir todos os dias: cada doação ao Fundo Patrimonial apoia a permanência de estudantes e fortalece a PUC-Rio para as próximas gerações.</p>
+  <p style="margin:0;">Conheça as campanhas do Alumni PUC-Rio e faça sua contribuição:</p>
+</td></tr>
+<tr><td align="center" style="padding:26px 32px 12px 32px;">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td bgcolor="#5A1A1E" style="background-color:#5A1A1E; border-radius:3px;"><a href="https://alumni.puc-rio.br/doar" style="display:inline-block; padding:10px 18px; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:#FFFFFF; text-decoration:none; border-radius:3px;">Quero doar</a></td>
+  </tr></table>
+</td></tr>
 
-  <!-- ABERTURA -->
-  <div class="section">
-    <p>Olá,</p>
-    <p>Novembro é o mês de celebrar e fortalecer a cultura de doação. Inspirado no movimento global do Giving Tuesday, criado em 2012 como um contraponto solidário ao consumo, o Dia de Doar chegou ao Brasil em 2013 e se expandiu naturalmente para todo o mês. Este ano, ele acontece em 1 de dezembro.</p>
-    <p>Na PUC-Rio, essa vocação comunitária e filantrópica ganha sentido concreto nas trajetórias que a Universidade ajuda a construir todos os dias: cada doação ao Fundo Patrimonial apoia a permanência de estudantes e fortalece a PUC-Rio para as próximas gerações.</p>
-    <p>Conheça as campanhas do Alumni PUC-Rio e faça sua contribuição:</p>
-    <p style="margin:26px 0 0 0; text-align:center;"><a class="btn" href="https://alumni.puc-rio.br/doar">Quero doar</a></p>
-  </div>
+<!-- EM FOCO -->
+<tr><td style="padding:20px 32px 6px 32px;">
+  <h2 style="margin:4px 0 0 0; padding-top:10px; border-top:1px solid #DCD2BE; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:1.2px; text-transform:uppercase; color:#8A6A35;">Em foco</h2>
+</td></tr>
+<tr><td style="padding:8px 32px 20px 32px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background-color:#FFFFFF; border-radius:4px;">
+    <tr><td style="line-height:0;"><img src="https://cdn.jsdelivr.net/gh/thiagoloureiro-dot/alumini@9cf90f1/emails/2026-11-radar-alumni/medicina-puc-rio.jpg" alt="Medicina PUC-Rio" width="576" style="display:block; width:100%; height:auto; border:0;"></td></tr>
+    <tr><td bgcolor="#2A2320" style="background-color:#2A2320; padding:12px 20px; font-family:Arial,Helvetica,sans-serif; font-size:17px; font-weight:bold; color:#F4E9D8;">Nova graduação</td></tr>
+    <tr><td style="padding:16px 20px 20px 20px; font-family:Arial,Helvetica,sans-serif;">
+      <h3 style="margin:0 0 8px 0; font-size:17px; color:#5A1A1E;">A Medicina chega à PUC-Rio</h3>
+      <p style="margin:0 0 14px 0; font-size:14.5px; line-height:22px; color:#2A2320;">A partir de 2027, a PUC-Rio oferece a graduação em Medicina, com nota máxima na avaliação do MEC. Com início marcado para o próximo semestre com 100 vagas por ano, seis anos de formação e prática em hospitais e unidades da rede municipal de saúde do Rio.</p>
+      <p style="margin:0 0 14px 0; font-size:14.5px; line-height:22px; color:#2A2320;">Entre os pilares do novo curso: campus interdisciplinar e conectado à tecnologia, compromisso de formar médicos preparados para os desafios reais da sociedade e formação contínua, pronta para acompanhar as transformações da saúde.</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td bgcolor="#5A1A1E" style="background-color:#5A1A1E; border-radius:3px;"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7528927082559660032" style="display:inline-block; padding:10px 18px; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:#FFFFFF; text-decoration:none; border-radius:3px;">Saiba mais</a></td>
+      </tr></table>
+    </td></tr>
+  </table>
+</td></tr>
 
-  <!-- EM FOCO -->
-  <div class="section">
-    <h2 class="block-title">Em foco</h2>
-  </div>
+<!-- HISTÓRIAS -->
+<tr><td style="padding:20px 32px 6px 32px;">
+  <h2 style="margin:4px 0 0 0; padding-top:10px; border-top:1px solid #DCD2BE; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:1.2px; text-transform:uppercase; color:#8A6A35;">Histórias</h2>
+</td></tr>
+<tr><td style="padding:8px 32px 20px 32px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background-color:#FFFFFF; border-radius:4px;">
+    <tr><td style="line-height:0;"><img src="https://cdn.jsdelivr.net/gh/thiagoloureiro-dot/alumini@9cf90f1/emails/2026-11-radar-alumni/idjahure-kadiwel.jpg" alt="Idjahure Kadiwel" width="576" style="display:block; width:100%; height:auto; border:0;"></td></tr>
+    <tr><td bgcolor="#2A2320" style="background-color:#2A2320; padding:12px 20px; font-family:Arial,Helvetica,sans-serif;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td style="font-family:Arial,Helvetica,sans-serif; font-size:17px; font-weight:bold; color:#F4E9D8;">Idjahure Kadiwel</td>
+        <td align="right" style="font-family:Arial,Helvetica,sans-serif; font-size:11px; color:#C9BEB0; white-space:nowrap;">Estadão</td>
+      </tr></table>
+    </td></tr>
+    <tr><td style="padding:16px 20px 20px 20px; font-family:Arial,Helvetica,sans-serif;">
+      <h3 style="margin:0 0 8px 0; font-size:17px; color:#5A1A1E;">O primeiro diplomata indígena formado pela PUC-Rio</h3>
+      <p style="margin:0 0 14px 0; font-size:14.5px; line-height:22px; color:#2A2320;">Idjahure Kadiwel, antigo aluno de Ciências Sociais da PUC-Rio, tomou posse como diplomata em cerimônia no Palácio do Itamaraty, em Brasília, em 4 de novembro, tornando-se um dos primeiros indígenas a ingressar na carreira diplomática brasileira. Parabenizamos Idjahure e celebramos essa trajetória que passou pelos corredores da Universidade e hoje chega a um dos lugares mais representativos do país.</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td bgcolor="#5A1A1E" style="background-color:#5A1A1E; border-radius:3px;"><a href="https://www.instagram.com/p/DfcPnJqzD7Z/" style="display:inline-block; padding:10px 18px; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:#FFFFFF; text-decoration:none; border-radius:3px;">Leia a publicação</a></td>
+      </tr></table>
+    </td></tr>
+  </table>
+</td></tr>
+<tr><td style="padding:0 32px 20px 32px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background-color:#FFFFFF; border-radius:4px;">
+    <tr><td style="line-height:0;"><img src="https://cdn.jsdelivr.net/gh/thiagoloureiro-dot/alumini@9cf90f1/emails/2026-11-radar-alumni/karen-franquini.jpg" alt="Karen Franquini" width="576" style="display:block; width:100%; height:auto; border:0;"></td></tr>
+    <tr><td bgcolor="#2A2320" style="background-color:#2A2320; padding:12px 20px; font-family:Arial,Helvetica,sans-serif; font-size:17px; font-weight:bold; color:#F4E9D8;">Karen Franquini</td></tr>
+    <tr><td style="padding:16px 20px 20px 20px; font-family:Arial,Helvetica,sans-serif;">
+      <h3 style="margin:0 0 8px 0; font-size:17px; color:#5A1A1E;">Alumni de Perto</h3>
+      <p style="margin:0 0 14px 0; font-size:14.5px; line-height:22px; color:#2A2320;">Engenheira de Produção formada pela PUC-Rio, Karen Franquini é diretora executiva da Ganbatte, projeto criado durante o Domínio Adicional em Empreendedorismo. Este ano, Karen conquistou o 1º lugar no Prêmio Sebrae Mulher de Negócios, na categoria Ciência e Tecnologia (RJ/Sudeste).</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td bgcolor="#5A1A1E" style="background-color:#5A1A1E; border-radius:3px;"><a href="https://www.instagram.com/p/DgGVe8iHbIO/?img_index=1" style="display:inline-block; padding:10px 18px; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:#FFFFFF; text-decoration:none; border-radius:3px;">Conheça a trajetória</a></td>
+      </tr></table>
+    </td></tr>
+  </table>
+</td></tr>
 
-  <div class="card">
-    <div class="card-photo has-img">
-      <img class="card-img" src="https://cdn.jsdelivr.net/gh/thiagoloureiro-dot/alumini@9cf90f1/emails/2026-11-radar-alumni/medicina-puc-rio.jpg" alt="Medicina PUC-Rio">
-      <div class="cap">
-        <span class="t">Nova graduação</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <h3>A Medicina chega à PUC-Rio</h3>
-      <p>A partir de 2027, a PUC-Rio oferece a graduação em Medicina, com nota máxima na avaliação do MEC. Com início marcado para o próximo semestre com 100 vagas por ano, seis anos de formação e prática em hospitais e unidades da rede municipal de saúde do Rio.</p>
-      <p>Entre os pilares do novo curso: campus interdisciplinar e conectado à tecnologia, compromisso de formar médicos preparados para os desafios reais da sociedade e formação contínua, pronta para acompanhar as transformações da saúde.</p>
-      <a class="btn" href="https://www.linkedin.com/feed/update/urn:li:activity:7528927082559660032">Saiba mais</a>
-    </div>
-  </div>
+<!-- IMPACTO -->
+<tr><td style="padding:20px 32px 6px 32px;">
+  <h2 style="margin:4px 0 0 0; padding-top:10px; border-top:1px solid #DCD2BE; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:1.2px; text-transform:uppercase; color:#8A6A35;">Impacto</h2>
+</td></tr>
+<tr><td style="padding:8px 32px 20px 32px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background-color:#FFFFFF; border-radius:4px;">
+    <tr><td style="line-height:0;"><img src="https://cdn.jsdelivr.net/gh/thiagoloureiro-dot/alumini@9cf90f1/emails/2026-11-radar-alumni/mentoria-bolsa-chico-mussnich.jpg" alt="Mentoria Bolsa Chico Müssnich" width="576" style="display:block; width:100%; height:auto; border:0;"></td></tr>
+    <tr><td bgcolor="#2A2320" style="background-color:#2A2320; padding:12px 20px; font-family:Arial,Helvetica,sans-serif; font-size:17px; font-weight:bold; color:#F4E9D8;">Bolsa Chico Müssnich</td></tr>
+    <tr><td style="padding:16px 20px 20px 20px; font-family:Arial,Helvetica,sans-serif;">
+      <h3 style="margin:0 0 8px 0; font-size:17px; color:#5A1A1E;">Encontros da mentoria</h3>
+      <p style="margin:0 0 14px 0; font-size:14.5px; line-height:22px; color:#2A2320;">Na quinta-feira, 19 de novembro, Chico Müssnich recebeu os três estudantes contemplados pela Bolsa Permanência para o segundo encontro da mentoria de acompanhamento, onde contam com sua escuta e experiência para pensar carreira, escolhas e próximos passos.</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td bgcolor="#5A1A1E" style="background-color:#5A1A1E; border-radius:3px;"><a href="https://aaapucrio.colabore.org/auxilio-permanencia/single_step?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=informativo-novembro-2026" style="display:inline-block; padding:10px 18px; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:#FFFFFF; text-decoration:none; border-radius:3px;">Conheça a Bolsa Permanência</a></td>
+      </tr></table>
+    </td></tr>
+  </table>
+</td></tr>
 
-  <!-- HISTÓRIAS -->
-  <div class="section">
-    <h2 class="block-title">Histórias</h2>
-  </div>
+<!-- REDE EM MOVIMENTO -->
+<tr><td style="padding:20px 32px 6px 32px;">
+  <h2 style="margin:4px 0 0 0; padding-top:10px; border-top:1px solid #DCD2BE; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:1.2px; text-transform:uppercase; color:#8A6A35;">Rede em Movimento</h2>
+</td></tr>
+<tr><td style="padding:8px 32px 20px 32px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background-color:#FFFFFF; border-radius:4px;">
+    <tr><td style="line-height:0;"><img src="https://cdn.jsdelivr.net/gh/thiagoloureiro-dot/alumini@9cf90f1/emails/2026-11-radar-alumni/encontro-rede-brasileira-alumni.jpg" alt="II Encontro Nacional da Rede Brasileira de Alumni" width="576" style="display:block; width:100%; height:auto; border:0;"></td></tr>
+    <tr><td style="padding:16px 20px 20px 20px; font-family:Arial,Helvetica,sans-serif;">
+      <h3 style="margin:0 0 8px 0; font-size:17px; color:#5A1A1E;">Rede Brasileira de Alumni</h3>
+      <p style="margin:0 0 14px 0; font-size:14.5px; line-height:22px; color:#2A2320;">Em 5 de novembro, Barbara Cristhian, Presidente Executiva do Alumni PUC-Rio, esteve em São Paulo para o II Encontro Nacional da Rede Brasileira de Alumni.</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td bgcolor="#5A1A1E" style="background-color:#5A1A1E; border-radius:3px;"><a href="https://www.linkedin.com/feed/update/urn:li:activity:7526382719493345280" style="display:inline-block; padding:10px 18px; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:#FFFFFF; text-decoration:none; border-radius:3px;">Confira o encontro</a></td>
+      </tr></table>
+    </td></tr>
+  </table>
+</td></tr>
 
-  <div class="card">
-    <div class="card-photo has-img">
-      <img class="card-img obj-top" src="https://cdn.jsdelivr.net/gh/thiagoloureiro-dot/alumini@9cf90f1/emails/2026-11-radar-alumni/idjahure-kadiwel.jpg" alt="Idjahure Kadiwel">
-      <div class="cap">
-        <span class="t">Idjahure Kadiwel</span>
-        <span class="credit">Estadão</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <h3>O primeiro diplomata indígena formado pela PUC-Rio</h3>
-      <p>Idjahure Kadiwel, antigo aluno de Ciências Sociais da PUC-Rio, tomou posse como diplomata em cerimônia no Palácio do Itamaraty, em Brasília, em 4 de novembro, tornando-se um dos primeiros indígenas a ingressar na carreira diplomática brasileira. Parabenizamos Idjahure e celebramos essa trajetória que passou pelos corredores da Universidade e hoje chega a um dos lugares mais representativos do país.</p>
-      <a class="btn" href="https://www.instagram.com/p/DfcPnJqzD7Z/">Leia a publicação</a>
-    </div>
-  </div>
+<!-- AGENDA -->
+<tr><td style="padding:20px 32px 6px 32px;">
+  <h2 style="margin:4px 0 0 0; padding-top:10px; border-top:1px solid #DCD2BE; font-family:Arial,Helvetica,sans-serif; font-size:13px; letter-spacing:1.2px; text-transform:uppercase; color:#8A6A35;">Agenda</h2>
+</td></tr>
+<tr><td style="padding:8px 32px 20px 32px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="background-color:#FFFFFF; border-radius:4px;">
+    <tr><td style="line-height:0;"><img src="https://cdn.jsdelivr.net/gh/thiagoloureiro-dot/alumini@9cf90f1/emails/2026-11-radar-alumni/grupo-inovacao-empreendedorismo.jpg" alt="Grupo temático Inovação e Empreendedorismo" width="576" style="display:block; width:100%; height:auto; border:0;"></td></tr>
+    <tr><td style="padding:16px 20px 20px 20px; font-family:Arial,Helvetica,sans-serif;">
+      <h3 style="margin:0 0 8px 0; font-size:17px; color:#5A1A1E;">Participe do primeiro grupo temático do Alumni PUC-Rio</h3>
+      <p style="margin:0 0 14px 0; font-size:14.5px; line-height:22px; color:#2A2320;">Última chamada para fazer parte do primeiro grupo temático do Alumni PUC-Rio, criado em parceria com a Coordenação de Empreendedorismo e o Gênesis PUC-Rio: o primeiro encontro acontece em 10 de dezembro e o lançamento em março de 2027.</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td bgcolor="#5A1A1E" style="background-color:#5A1A1E; border-radius:3px;"><a href="https://alumni.puc-rio.br/inovacao-empreendedorismo" style="display:inline-block; padding:10px 18px; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:#FFFFFF; text-decoration:none; border-radius:3px;">Inscreva-se</a></td>
+      </tr></table>
+    </td></tr>
+  </table>
+</td></tr>
 
-  <div class="card">
-    <div class="card-photo-natural">
-      <img src="https://cdn.jsdelivr.net/gh/thiagoloureiro-dot/alumini@9cf90f1/emails/2026-11-radar-alumni/karen-franquini.jpg" alt="Karen Franquini">
-      <div class="cap">
-        <span class="t">Karen Franquini</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <h3>Alumni de Perto</h3>
-      <p>Engenheira de Produção formada pela PUC-Rio, Karen Franquini é diretora executiva da Ganbatte, projeto criado durante o Domínio Adicional em Empreendedorismo. Este ano, Karen conquistou o 1º lugar no Prêmio Sebrae Mulher de Negócios, na categoria Ciência e Tecnologia (RJ/Sudeste).</p>
-      <a class="btn" href="https://www.instagram.com/p/DgGVe8iHbIO/?img_index=1">Conheça a trajetória</a>
-    </div>
-  </div>
+<!-- FOOTER -->
+<tr><td style="padding:8px 32px 0 32px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="#DCD2BE" style="font-size:0; line-height:0; height:1px; background-color:#DCD2BE;">&nbsp;</td></tr></table>
+</td></tr>
+<tr><td style="padding:22px 32px 8px 32px; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:21px; color:#2A2320;">
+  <p style="margin:0 0 14px 0;">Agradecemos a todos que fortalecem o movimento da Rede Alumni.</p>
+  <p style="margin:0 0 14px 0; font-weight:bold;">Alumni PUC-Rio</p>
+  <p style="margin:0;">Dúvidas? Escreva para <a href="mailto:aaa@aaa.puc-rio.br" style="color:#5A1A1E;">aaa@aaa.puc-rio.br</a></p>
+</td></tr>
 
-  <!-- IMPACTO -->
-  <div class="section">
-    <h2 class="block-title">Impacto</h2>
-  </div>
+<tr><td style="padding:18px 32px 44px 32px;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#EFE6D4" style="background-color:#EFE6D4; border-radius:4px;">
+    <tr><td style="padding:22px 22px 26px 22px; font-family:Arial,Helvetica,sans-serif;">
+      <div style="font-size:11px; letter-spacing:1.2px; text-transform:uppercase; font-weight:bold; color:#8A6A35;">Faça parte</div>
+      <h3 style="margin:6px 0 6px 0; font-size:17px; color:#5A1A1E;">Torne-se um membro</h3>
+      <p style="margin:0 0 14px 0; font-size:13.5px; line-height:20px; color:#6B5F57;">Se você já acompanha as novidades, que tal fazer parte da Rede Alumni?</p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td bgcolor="#5A1A1E" style="background-color:#5A1A1E; border-radius:3px;"><a href="#" style="display:inline-block; padding:10px 18px; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:#FFFFFF; text-decoration:none; border-radius:3px;">Fazer meu cadastro</a></td>
+      </tr></table>
+    </td></tr>
+  </table>
+</td></tr>
 
-  <div class="card">
-    <div class="card-photo has-img">
-      <img class="card-img" src="https://cdn.jsdelivr.net/gh/thiagoloureiro-dot/alumini@9cf90f1/emails/2026-11-radar-alumni/mentoria-bolsa-chico-mussnich.jpg" alt="Mentoria Bolsa Chico Müssnich">
-      <div class="cap">
-        <span class="t">Bolsa Chico Müssnich</span>
-      </div>
-    </div>
-    <div class="card-body">
-      <h3>Encontros da mentoria</h3>
-      <p>Na quinta-feira, 19 de novembro, Chico Müssnich recebeu os três estudantes contemplados pela Bolsa Permanência para o segundo encontro da mentoria de acompanhamento, onde contam com sua escuta e experiência para pensar carreira, escolhas e próximos passos.</p>
-      <a class="btn" href="https://aaapucrio.colabore.org/auxilio-permanencia/single_step?utm_source=newsletter&utm_medium=email&utm_campaign=informativo-novembro-2026">Conheça a Bolsa Permanência</a>
-    </div>
-  </div>
-
-  <!-- REDE EM MOVIMENTO -->
-  <div class="section">
-    <h2 class="block-title">Rede em Movimento</h2>
-  </div>
-
-  <div class="card">
-    <div class="card-photo-full">
-      <img src="https://cdn.jsdelivr.net/gh/thiagoloureiro-dot/alumini@9cf90f1/emails/2026-11-radar-alumni/encontro-rede-brasileira-alumni.jpg" alt="II Encontro Nacional da Rede Brasileira de Alumni">
-    </div>
-    <div class="card-body">
-      <h3>Rede Brasileira de Alumni</h3>
-      <p>Em 5 de novembro, Barbara Cristhian, Presidente Executiva do Alumni PUC-Rio, esteve em São Paulo para o II Encontro Nacional da Rede Brasileira de Alumni.</p>
-      <a class="btn" href="https://www.linkedin.com/feed/update/urn:li:activity:7526382719493345280">Confira o encontro</a>
-    </div>
-  </div>
-
-  <!-- AGENDA -->
-  <div class="section">
-    <h2 class="block-title">Agenda</h2>
-  </div>
-
-  <div class="card">
-    <div class="card-photo-full">
-      <img src="https://cdn.jsdelivr.net/gh/thiagoloureiro-dot/alumini@9cf90f1/emails/2026-11-radar-alumni/grupo-inovacao-empreendedorismo.jpg" alt="Grupo temático Inovação e Empreendedorismo">
-    </div>
-    <div class="card-body">
-      <h3>Participe do primeiro grupo temático do Alumni PUC-Rio</h3>
-      <p>Última chamada para fazer parte do primeiro grupo temático do Alumni PUC-Rio, criado em parceria com a Coordenação de Empreendedorismo e o Gênesis PUC-Rio: o primeiro encontro acontece em 10 de dezembro e o lançamento em março de 2027.</p>
-      <a class="btn" href="https://alumni.puc-rio.br/inovacao-empreendedorismo">Inscreva-se</a>
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <div class="divider"></div>
-  <div class="footer">
-    <p>Agradecemos a todos que fortalecem o movimento da Rede Alumni.</p>
-    <p class="sig">Alumni PUC-Rio</p>
-    <p>Dúvidas? Escreva para aaa@aaa.puc-rio.br</p>
-  </div>
-
-  <div class="join-box">
-    <div class="kicker">Faça parte</div>
-    <h3>Torne-se um membro</h3>
-    <p>Se você já acompanha as novidades, que tal fazer parte da Rede Alumni?</p>
-    <a class="btn" href="#">Fazer meu cadastro</a>
-  </div>
-
-</div>
-
+</table>
+</td></tr>
+</table>
 </body>
 </html>
