@@ -6,7 +6,7 @@ Repositório criado para centralizar o trabalho da conta. Projeto ativo: "Jornad
 ## Histórico de sessões
 
 ### 2026-12-01 — E-mail Encontro de fundadores 10/12
-- Feito: HTML recebido convertido para e-mail (tabelas com cellpadding/cellspacing, bgcolor, fonte inline em cada texto, botão em tabela, círculos e divisórias sem `div`, wrapper MSO de 700 px, correção de overflow no mobile). Saudação trocada para `$[UD:FIRSTNAME]$`. Imagem de topo e 3 logos do rodapé (reduzidos a 2x o tamanho exibido) hospedados no repositório e servidos via jsDelivr @824bc4e.
+- Feito: HTML recebido convertido para e-mail (tabelas com cellpadding/cellspacing, bgcolor, fonte inline em cada texto, botão em tabela, círculos e divisórias sem `div`, wrapper MSO de 700 px, correção de overflow no mobile). Saudação trocada para `$[UD:FIRST_NAME||]$`. Imagem de topo e 3 logos do rodapé (reduzidos a 2x o tamanho exibido) hospedados no repositório e servidos via jsDelivr @824bc4e.
 - Arquivos alterados: emails/2026-12-encontro-fundadores/ (email.html + 4 imagens), notas/
 - Próximo passo: colar o HTML no Zoho e disparar teste (Gmail e Outlook), conferindo se a saudação puxa o primeiro nome.
 

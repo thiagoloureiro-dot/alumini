@@ -8,9 +8,9 @@
 - Quem decidiu: [Thiago / cliente / equipe]
 -->
 
-### 2026-12-01 — Saudação personalizada com `$[UD:FIRSTNAME]$`
-- Motivo: tag correta de primeiro nome no Zoho, informada pelo Thiago. A versão anterior usava `$[FNAME|Alumni]$`, que não funciona.
-- Alternativas descartadas: `$[FNAME|Alumni]$`.
+### 2026-12-01 — Saudação personalizada com `$[UD:FIRST_NAME||]$`
+- Motivo: o Zoho Marketing Automation da conta recusou `$[UD:FIRSTNAME]$` ("Invalid/Deleted Tags: [FIRSTNAME]"), embora seja a tag da documentação oficial. `$[UD:FIRST_NAME||]$` é o formato que o próprio editor do Zoho gera hoje. Na dúvida, inserir pelo botão Merge Tag do editor e copiar o código gerado.
+- Alternativas descartadas: `$[FNAME|Alumni]$` (formato antigo do Zoho Campaigns), `$[UD:FIRSTNAME]$` (recusada pela conta).
 - Quem decidiu: Thiago
 
 ### 2026-11-27 — Nome e degradê do v1 gravados nas fotos dos cards
