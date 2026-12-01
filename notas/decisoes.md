@@ -8,6 +8,11 @@
 - Quem decidiu: [Thiago / cliente / equipe]
 -->
 
+### 2026-12-01 — Saudação personalizada com `$[UD:FIRSTNAME]$`
+- Motivo: tag correta de primeiro nome no Zoho, informada pelo Thiago. A versão anterior usava `$[FNAME|Alumni]$`, que não funciona.
+- Alternativas descartadas: `$[FNAME|Alumni]$`.
+- Quem decidiu: Thiago
+
 ### 2026-11-27 — Nome e degradê do v1 gravados nas fotos dos cards
 - Motivo: a reescrita em tabelas (commit 239bf11) trocou o nome sobre a foto do v1 por uma tarja preta abaixo dela. O visual do v1 depende de CSS que Gmail e Outlook ignoram (position absolute, ::after, object-fit). As fotos de Medicina, Idjahure Kadiwel, Karen Franquini e Bolsa Chico Müssnich foram renderizadas com o próprio CSS do v1 (recorte de 300 px, degradê e legenda) e salvas como `*-card.jpg` (1152 px, 2x). O HTML continua em tabelas.
 - Alternativas descartadas: voltar ao v1 + links (3c8df73), em que os botões somem no Gmail; rótulo de texto dentro do card (muda o visual do v1).

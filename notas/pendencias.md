@@ -1,6 +1,7 @@
 # Pendências
 
 ## Alta prioridade
+- [ ] Encontro de fundadores 10/12: colar `emails/2026-12-encontro-fundadores/email.html` no Zoho e disparar teste (Gmail e Outlook) — prazo: envio com folga antes do fim do Doodle (7/12)
 - [ ] Radar Alumni nov/2026: colar `emails/2026-11-radar-alumni/newsletter.html` no Zoho e disparar novo teste (Gmail e Outlook) — prazo: antes do Dia de Doar (1/12)
 
 ## Normal
@@ -10,6 +11,7 @@
 - [ ] [tarefa] — aguardando: [quem]
 
 ## Concluídas (últimas)
+- [x] Encontro de fundadores 10/12: HTML pronto para e-mail, imagens via jsDelivr, saudação com `$[UD:FIRSTNAME]$` — 2026-12-01
 - [x] Radar Alumni nov/2026: botão "Fazer meu cadastro" com link https://alumni.puc-rio.br/rede-alumni — 2026-11-27
 - [x] Radar Alumni nov/2026: textos revisados aplicados (versão final do cliente) — 2026-11-27
 - [x] Radar Alumni nov/2026: fotos dos cards com nome e degradê do v1 gravados na imagem — 2026-11-27

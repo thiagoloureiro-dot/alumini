@@ -1,9 +1,14 @@
 # Status — AAA PUC-Rio (Alumni)
 
 ## Estado atual
-Repositório criado para centralizar o trabalho da conta. Projeto ativo: "Jornada de Empreendedorismo e Inovação". Newsletter Radar Alumni de novembro/2026 ("Toda doação importa") com HTML final em `emails/2026-11-radar-alumni/newsletter.html` (visual do v1, textos revisados, todos os links definidos), aguardando teste no Zoho Marketing Automation.
+Repositório criado para centralizar o trabalho da conta. Projeto ativo: "Jornada de Empreendedorismo e Inovação". Newsletter Radar Alumni de novembro/2026 ("Toda doação importa") com HTML final em `emails/2026-11-radar-alumni/newsletter.html`, aguardando teste no Zoho. E-mail "Encontro de fundadores 10/12" (grupo Inovação e Empreendedorismo) com HTML final em `emails/2026-12-encontro-fundadores/email.html`, aguardando teste no Zoho.
 
 ## Histórico de sessões
+
+### 2026-12-01 — E-mail Encontro de fundadores 10/12
+- Feito: HTML recebido convertido para e-mail (tabelas com cellpadding/cellspacing, bgcolor, fonte inline em cada texto, botão em tabela, círculos e divisórias sem `div`, wrapper MSO de 700 px, correção de overflow no mobile). Saudação trocada para `$[UD:FIRSTNAME]$`. Imagem de topo e 3 logos do rodapé (reduzidos a 2x o tamanho exibido) hospedados no repositório e servidos via jsDelivr @824bc4e.
+- Arquivos alterados: emails/2026-12-encontro-fundadores/ (email.html + 4 imagens), notas/
+- Próximo passo: colar o HTML no Zoho e disparar teste (Gmail e Outlook), conferindo se a saudação puxa o primeiro nome.
 
 ### 2026-11-27 — Radar Alumni nov/2026: visual do v1 e textos finais
 - Feito: a versão em tabelas tinha trocado o nome sobre a foto do v1 por uma tarja preta. As quatro fotos com legenda foram renderizadas com o CSS do v1 (recorte, degradê e nome) e salvas como `*-card.jpg`, servidas via jsDelivr @48944a2. Aplicados os textos revisados enviados pelo Thiago (abertura, Medicina, Idjahure, Karen, Rede Brasileira, botão "Apoie os projetos") e o link do botão "Fazer meu cadastro".
