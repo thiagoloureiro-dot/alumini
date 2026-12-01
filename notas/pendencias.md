@@ -11,7 +11,7 @@
 - [ ] [tarefa] — aguardando: [quem]
 
 ## Concluídas (últimas)
-- [x] Encontro de fundadores 10/12: HTML pronto para e-mail, imagens via jsDelivr, saudação com `$[UD:FIRST_NAME||]$` — 2026-12-01
+- [x] Encontro de fundadores 10/12: HTML pronto para e-mail, imagens via links públicos do WorkDrive, saudação com `$[UD:FIRST_NAME|Alumni|]$` — 2026-12-01
 - [x] Radar Alumni nov/2026: botão "Fazer meu cadastro" com link https://alumni.puc-rio.br/rede-alumni — 2026-11-27
 - [x] Radar Alumni nov/2026: textos revisados aplicados (versão final do cliente) — 2026-11-27
 - [x] Radar Alumni nov/2026: fotos dos cards com nome e degradê do v1 gravados na imagem — 2026-11-27

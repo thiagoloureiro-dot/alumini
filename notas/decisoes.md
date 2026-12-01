@@ -8,8 +8,13 @@
 - Quem decidiu: [Thiago / cliente / equipe]
 -->
 
-### 2026-12-01 — Saudação personalizada com `$[UD:FIRST_NAME||]$`
-- Motivo: o Zoho Marketing Automation da conta recusou `$[UD:FIRSTNAME]$` ("Invalid/Deleted Tags: [FIRSTNAME]"), embora seja a tag da documentação oficial. `$[UD:FIRST_NAME||]$` é o formato que o próprio editor do Zoho gera hoje. Na dúvida, inserir pelo botão Merge Tag do editor e copiar o código gerado.
+### 2026-12-01 — Imagens do e-mail Encontro de fundadores hospedadas no Zoho WorkDrive
+- Motivo: pedido do Thiago. As imagens já estavam na pasta "Imagens Email Encontro Fundadores" do WorkDrive. Para cada uma foi criado um "Novo link de download" (público, nome "Email fundadores 10-12"). O endereço precisa terminar em `/download?directDownload=true`: sem o parâmetro, o WorkDrive responde 503 quando o link é carregado como imagem.
+- Alternativas descartadas: jsDelivr via GitHub (@824bc4e, ainda funciona e fica como reserva); permalink do WorkDrive (exige login).
+- Quem decidiu: Thiago
+
+### 2026-12-01 — Saudação personalizada com `$[UD:FIRST_NAME|Alumni|]$`
+- Motivo: o Zoho Marketing Automation da conta recusou `$[UD:FIRSTNAME]$` ("Invalid/Deleted Tags: [FIRSTNAME]"), embora seja a tag da documentação oficial. O formato que o editor do Zoho gera é `$[UD:FIRST_NAME||]$`; o valor entre os pipes (`Alumni`) é o texto usado quando o contato não tem primeiro nome. Versão final definida pelo Thiago: `$[UD:FIRST_NAME|Alumni|]$`. Na dúvida, inserir pelo botão Merge Tag do editor e copiar o código gerado.
 - Alternativas descartadas: `$[FNAME|Alumni]$` (formato antigo do Zoho Campaigns), `$[UD:FIRSTNAME]$` (recusada pela conta).
 - Quem decidiu: Thiago
 
