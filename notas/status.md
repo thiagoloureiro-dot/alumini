@@ -8,7 +8,8 @@ Repositório criado para centralizar o trabalho da conta. Projeto ativo: "Jornad
 ### 2026-12-04 — Radar Alumni repique (04/12): imagens hospedadas
 - Feito: HTML do repique recebido com 7 imagens em base64 (2,7 mi de caracteres). Imagens extraídas na ordem do código, as maiores reduzidas a 1200 px de largura, hospedadas no repositório e servidas via jsDelivr @fc79616. Texto e estrutura do HTML mantidos exatamente como recebidos (12,6 mil caracteres).
 - Arquivos alterados: emails/2026-12-radar-alumni-repique/ (HTML + 7 .jpg), notas/
-- Próximo passo: colar no Zoho e testar no Gmail. Este HTML usa `var(--maroon)`, `position:absolute` e `::after`, que já falharam no Gmail na versão de novembro (botões invisíveis, legendas fora das fotos).
+- Atualização: no Zoho os botões ficaram brancos (mesmo problema de novembro: `var(--maroon)` apagado). O HTML foi refeito sobre a versão em tabelas de novembro, trocando só o 2º parágrafo da abertura ("Fortalecer a cultura de doação é um movimento contínuo.", negrito 17 px). Demais textos e links conferidos por diff: idênticos ao enviado. Fotos dos cards usam os `*-card.jpg` de novembro (legendas gravadas na imagem).
+- Próximo passo: colar o novo HTML no Zoho e disparar teste (Gmail e Outlook).
 
 ### 2026-12-01 — E-mail Encontro de fundadores 10/12
 - Feito: HTML recebido convertido para e-mail (tabelas com cellpadding/cellspacing, bgcolor, fonte inline em cada texto, botão em tabela, círculos e divisórias sem `div`, wrapper MSO de 700 px, correção de overflow no mobile). Saudação trocada para `$[UD:FIRST_NAME|Alumni|]$`. Imagens servidas por links de download públicos do Zoho WorkDrive (`?directDownload=true`); cópias no repositório via jsDelivr @824bc4e ficam como reserva.
