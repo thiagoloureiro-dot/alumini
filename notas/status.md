@@ -5,6 +5,11 @@ Repositório criado para centralizar o trabalho da conta. Projeto ativo: "Jornad
 
 ## Histórico de sessões
 
+### 2026-12-04 — Radar Alumni repique (04/12): imagens hospedadas
+- Feito: HTML do repique recebido com 7 imagens em base64 (2,7 mi de caracteres). Imagens extraídas na ordem do código, as maiores reduzidas a 1200 px de largura, hospedadas no repositório e servidas via jsDelivr @fc79616. Texto e estrutura do HTML mantidos exatamente como recebidos (12,6 mil caracteres).
+- Arquivos alterados: emails/2026-12-radar-alumni-repique/ (HTML + 7 .jpg), notas/
+- Próximo passo: colar no Zoho e testar no Gmail. Este HTML usa `var(--maroon)`, `position:absolute` e `::after`, que já falharam no Gmail na versão de novembro (botões invisíveis, legendas fora das fotos).
+
 ### 2026-12-01 — E-mail Encontro de fundadores 10/12
 - Feito: HTML recebido convertido para e-mail (tabelas com cellpadding/cellspacing, bgcolor, fonte inline em cada texto, botão em tabela, círculos e divisórias sem `div`, wrapper MSO de 700 px, correção de overflow no mobile). Saudação trocada para `$[UD:FIRST_NAME|Alumni|]$`. Imagens servidas por links de download públicos do Zoho WorkDrive (`?directDownload=true`); cópias no repositório via jsDelivr @824bc4e ficam como reserva.
 - Arquivos alterados: emails/2026-12-encontro-fundadores/ (email.html + 4 imagens), notas/
