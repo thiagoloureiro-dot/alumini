@@ -8,7 +8,8 @@ Repositório criado para centralizar o trabalho da conta. Projeto ativo: "Jornad
 ### 2026-12-09 — E-mail "É amanhã" (lembrete do encontro de fundadores 10/12)
 - Feito: HTML recebido com as 4 imagens em base64 (topo + 3 logos, idênticas às do e-mail de 01/12). Trocadas pelos mesmos links públicos do WorkDrive (`?directDownload=true`), conferidos no navegador antes da troca. Resto do código mantido exatamente como recebido.
 - Arquivos alterados: emails/2026-12-encontro-fundadores/email-e-amanha.html, notas/
-- Pontos sinalizados ao Thiago, sem alteração: pré-header oculto de volta no código; links de descadastro em `{{Link_Desinscrever}}`/`{{Link_Preferencias}}`, que não são tags do Zoho (antes eram `$[LI:UNSUBSCRIBE]$`/`$[LI:SUB_PREF]$`); logos sem largura fixa (Outlook pode exibir em 900 px).
+- Ajuste mobile (após print do Gmail no Android): horários 10h/18h ficam lado a lado em vez de empilhar; botão do Meet em tabela, centralizado no desktop e em largura total no celular; título e "10.12" menores no celular (antes vazavam 5 px a 375 px); logos com largura fixa e menores no celular. Desktop sem mudança visível.
+- Pontos sinalizados ao Thiago, sem alteração: pré-header oculto de volta no código; links de descadastro em `{{Link_Desinscrever}}`/`{{Link_Preferencias}}`, que não são tags do Zoho (antes eram `$[LI:UNSUBSCRIBE]$`/`$[LI:SUB_PREF]$`); logos sem largura fixa (corrigido no ajuste mobile).
 
 ### 2026-12-04 — Radar Alumni repique (04/12): imagens hospedadas
 - Feito: HTML do repique recebido com 7 imagens em base64 (2,7 mi de caracteres). Imagens extraídas na ordem do código, as maiores reduzidas a 1200 px de largura, hospedadas no repositório e servidas via jsDelivr @fc79616. Texto e estrutura do HTML mantidos exatamente como recebidos (12,6 mil caracteres).
