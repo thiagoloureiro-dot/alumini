@@ -5,6 +5,11 @@ Repositório criado para centralizar o trabalho da conta. Projeto ativo: "Jornad
 
 ## Histórico de sessões
 
+### 2026-12-17 — E-mail pós-encontro "Não foi ao encontro"
+- Feito: mesmos ajustes dos e-mails 1 e 2 (topo e logos pelos links do WorkDrive, saudação `$[UD:FIRST_NAME|fundador(a)|]$`). A campanha "Encontro de fundadores - Não foi ao encontro" (rascunho) tinha uma cópia do conteúdo do e-mail 1; substituída pelo código novo e salva. Prévia conferida: 4 imagens no CDN do Zoho, tag correta, texto do e-mail 3.
+- Arquivos alterados: emails/2026-12-pos-encontro/email3-nao-foi.html, notas/
+- Próximo passo: definir destinatários (PARA vazio) e disparar e-mail de teste.
+
 ### 2026-12-17 — E-mail pós-encontro "Foi ao encontro e não respondeu"
 - Feito: mesmos ajustes do e-mail "Compareceu e respondeu": topo com o link do WorkDrive de topo_grupo_inovacao.jpg (o mesmo do e-mail anterior), logos do rodapé (base64) trocados pelos links do WorkDrive já existentes, saudação `$[FNAME|fundador(a)]$` → `$[UD:FIRST_NAME|fundador(a)|]$`. Conteúdo colado e salvo na campanha "Encontro de fundadores - Foi ao encontro e não respondeu" (rascunho); prévia salva com as 4 imagens no CDN do Zoho e a tag correta.
 - Arquivos alterados: emails/2026-12-pos-encontro/email2-foi-nao-respondeu.html, notas/
