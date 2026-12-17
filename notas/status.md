@@ -5,6 +5,11 @@ Repositório criado para centralizar o trabalho da conta. Projeto ativo: "Jornad
 
 ## Histórico de sessões
 
+### 2026-12-17 — E-mail pós-encontro "Foi ao encontro e não respondeu"
+- Feito: mesmos ajustes do e-mail "Compareceu e respondeu": topo com o link do WorkDrive de topo_grupo_inovacao.jpg (o mesmo do e-mail anterior), logos do rodapé (base64) trocados pelos links do WorkDrive já existentes, saudação `$[FNAME|fundador(a)]$` → `$[UD:FIRST_NAME|fundador(a)|]$`. Conteúdo colado e salvo na campanha "Encontro de fundadores - Foi ao encontro e não respondeu" (rascunho); prévia salva com as 4 imagens no CDN do Zoho e a tag correta.
+- Arquivos alterados: emails/2026-12-pos-encontro/email2-foi-nao-respondeu.html, notas/
+- Próximo passo: definir destinatários (PARA está vazio) e disparar e-mail de teste.
+
 ### 2026-12-17 — E-mail pós-encontro "Compareceu e respondeu"
 - Feito: nova imagem de topo (topo_grupo_inovacao.jpg, 1920x1080) enviada à pasta "Imagens Email Encontro Fundadores" do WorkDrive com link público de download; HTML com o topo trocado para esse link, logos do rodapé (base64, que o Zoho descartava ao salvar) trocados pelos links do WorkDrive já existentes, saudação `$[FNAME|fundador(a)]$` → `$[UD:FIRST_NAME|fundador(a)|]$`. Conteúdo colado e salvo na campanha "Encontro de fundadores - Compareceu e respondeu" (rascunho) no Marketing Automation; ao salvar, o Zoho copia as imagens para o CDN próprio (stratus.campaign-image.com).
 - Arquivos alterados: emails/2026-12-pos-encontro/email1-compareceu-respondeu.html, notas/
