@@ -5,6 +5,11 @@ Repositório criado para centralizar o trabalho da conta. Projeto ativo: "Jornad
 
 ## Histórico de sessões
 
+### 2026-12-17 — E-mail pós-encontro "Compareceu e respondeu"
+- Feito: nova imagem de topo (topo_grupo_inovacao.jpg, 1920x1080) enviada à pasta "Imagens Email Encontro Fundadores" do WorkDrive com link público de download; HTML com o topo trocado para esse link, logos do rodapé (base64, que o Zoho descartava ao salvar) trocados pelos links do WorkDrive já existentes, saudação `$[FNAME|fundador(a)]$` → `$[UD:FIRST_NAME|fundador(a)|]$`. Conteúdo colado e salvo na campanha "Encontro de fundadores - Compareceu e respondeu" (rascunho) no Marketing Automation; ao salvar, o Zoho copia as imagens para o CDN próprio (stratus.campaign-image.com).
+- Arquivos alterados: emails/2026-12-pos-encontro/email1-compareceu-respondeu.html, notas/
+- Próximo passo: e-mail de teste e revisão do público (hoje o PARA está como Contact Email = thiago.loureiro@m2brnet.com).
+
 ### 2026-12-09 — E-mail "É amanhã" (lembrete do encontro de fundadores 10/12)
 - Feito: HTML recebido com as 4 imagens em base64 (topo + 3 logos, idênticas às do e-mail de 01/12). Trocadas pelos mesmos links públicos do WorkDrive (`?directDownload=true`), conferidos no navegador antes da troca. Resto do código mantido exatamente como recebido.
 - Arquivos alterados: emails/2026-12-encontro-fundadores/email-e-amanha.html, notas/
